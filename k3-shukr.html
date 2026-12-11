@@ -261,6 +261,9 @@ img{-webkit-user-drag:none;user-select:none}
 .jarLbl{font-family:var(--T);font-weight:700;font-size:clamp(24px,4vh,40px);color:#fff;border-radius:999px;padding:2px 24px;line-height:1.4}
 .jar.s .jarLbl{background:var(--leaf)}
 .jar.j .jarLbl{background:var(--palm)}
+.jarDef{display:block;font-weight:700;font-size:clamp(16px,2.4vh,24px);line-height:1.5;color:var(--ink2);text-align:center;background:rgba(255,255,255,.85);border:2.5px solid;border-radius:16px;padding:.5vh 14px}
+.jar.s .jarDef{border-color:var(--leaf)}
+.jar.j .jarDef{border-color:var(--palm)}
 .jarGlass{position:relative;width:100%;transition:filter .2s}
 .jarGlass img{width:100%;height:auto;display:block;pointer-events:none}
 .jar.over .jarGlass,body.picking .jar .jarGlass{filter:drop-shadow(0 0 12px rgba(242,169,0,.95))}
@@ -384,7 +387,8 @@ img{-webkit-user-drag:none;user-select:none}
   .jrTip{font-size:14px}
   .jar{width:100%;max-width:170px}
   .jarLbl{font-size:22px;padding:2px 16px}
-  .jarDef{display:block;font-weight:700;font-size:13px;line-height:1.5;color:var(--ink2);text-align:center}
+  .jarDef{display:block;font-weight:700;font-size:13px;line-height:1.5;color:var(--ink2);text-align:center;background:none;border:0;border-radius:0;padding:0}
+  .jar.s .jarDef,.jar.j .jarDef{border-color:currentColor}
   .chip{font-size:18px}
   .jrSum{padding:14px 12px}
   .jrSum h3{font-size:21px}
