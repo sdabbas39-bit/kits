@@ -151,6 +151,34 @@ img{-webkit-user-drag:none;user-select:none}
 #selftest{position:fixed;inset:auto 0 0 0;z-index:99;max-height:45vh;overflow:auto;margin:0;padding:10px 14px;background:#102015;color:#C9F2C0;font:13px/1.5 Consolas,monospace;direction:ltr;text-align:left;white-space:pre-wrap;-webkit-user-select:text;user-select:text}
 
 @media (max-height:620px){ .bar{padding:6px 12px} .btn{min-height:46px} }
+
+/* ---------- phone held upright (the classroom-board layout above is untouched) ---------- */
+@media (orientation:portrait),(max-width:900px){
+  .bar{gap:6px 8px;padding:6px 10px}
+  .bar .btn{min-height:44px}
+  .bar .btn>span{font-size:16px;padding:2px 16px}
+  .bar .btn.icon>span{font-size:19px;padding:2px 14px}
+  .bar h2{font-size:clamp(20px,6.4vw,28px);gap:8px}
+  .bar .acts{flex:1 1 100%;margin:0;justify-content:center;gap:8px}
+  .task{font-size:clamp(16px,4.6vw,20px)}
+  .steps{flex-wrap:wrap;gap:6px 8px;font-size:16px}
+  .pip{width:30px;height:35px}
+  .pip i{font-size:15px}
+  #home{gap:1.6vh;padding:2vh 4vw}
+  .homeHead h1{font-size:clamp(32px,10.5vw,56px)}
+  .homeHead p{font-size:clamp(16px,4.6vw,20px)}
+  .hexName{font-size:calc(var(--H) * .095)}
+  .hexTag{font-size:calc(var(--H) * .066)}
+  .banner{width:min(94vw,820px);padding:84px 16px 18px}
+  .banner h2{font-size:clamp(34px,10.5vw,50px)}
+  .banner p{font-size:clamp(17px,4.8vw,21px)}
+  .flyNima{top:12px;right:14px;width:64px}
+  .proof{padding:8px 10px}
+  .fbTop{font-size:clamp(24px,7vw,30px)}
+  .fbCard p{margin:.8vh 14px;font-size:clamp(17px,4.8vw,21px)}
+  .fbCard p.nudge{font-size:clamp(16px,4.5vw,20px)}
+  .teachCard{padding:16px 14px}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
@@ -301,11 +329,91 @@ img{-webkit-user-drag:none;user-select:none}
 .pOpt:focus-visible{outline:3px solid var(--teal)}
 
 @media (orientation:portrait),(max-width:900px){
-  .vaBody,.bkBody{grid-template-columns:1fr;overflow:auto}
-  .jrStage{grid-template-columns:1fr 1fr}
+  /* phone held upright: one column, the page scrolls, nothing scrolls inside a squeezed box */
+  #home .comb{--cols:2!important;--rows:3!important;--H:min(24vh,calc((88vw - 14px) / 1.732))!important}
+  #home .hexBtn:nth-of-type(1){--x:.5!important;--y:0!important}
+  #home .hexBtn:nth-of-type(2){--x:0!important;--y:1!important}
+  #home .hexBtn:nth-of-type(3){--x:1!important;--y:1!important}
+  #home .hexBtn:nth-of-type(4){--x:.5!important;--y:2!important}
+  #home .homeNima{left:0!important;top:calc(var(--H) * .12)!important;width:calc(var(--W) * .5)}
+
+  /* 1. the six valleys */
+  .vaBody{display:flex;flex-direction:column;overflow:auto;gap:10px;padding:10px 12px 18px}
+  .vaMain{flex:none;min-height:auto;gap:8px}
+  .vaStory{font-size:15px;padding:3px 12px}
+  .vaBoard{flex:none;gap:2px;--fs:min(84px,calc((100vw - 106px) / 3))}
+  .vaRow,.vaArrows{gap:8px}
+  .vaSlot,.vaArr{width:calc(var(--fs) + 22px)}
+  .vaHead{gap:4px;min-height:34px}
+  .vaNum{width:28px;height:32px;font-size:16px}
+  .vaWho{font-size:18px}
+  .vaCap{font-size:15px;line-height:1.4}
+  .vaArr{font-size:20px}
+  .vaBank{flex:none;flex-direction:row;flex-wrap:wrap;gap:10px;padding:10px;min-height:0;overflow:visible}
+  .vaBankH{flex:1 1 100%;font-size:20px}
+  .vaCard{width:84px}
+
+  /* 2. join the dots: four narrow columns, rows as tall as they need */
+  .mtBody{overflow:auto;gap:8px;padding:10px 10px 18px}
+  .mtTop{gap:8px}
+  .mtNote{font-size:14px;padding:3px 12px;border-radius:14px}
+  .mtGrid{flex:none;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,1fr) 60px;grid-template-rows:none;grid-auto-rows:auto;gap:6px}
+  .mtHead{font-size:12px;padding:3px 4px;border-radius:12px;line-height:1.35}
+  .mtMan{padding:6px 4px;border-radius:14px}
+  .mtMan b{font-size:18px}
+  .mtMan small{font-size:12px}
+  .mtSlot{min-height:80px;font-size:24px;border-radius:14px;overflow:visible}
+  .mtBadge{font-size:15px;border-radius:14px}
+  .mtBank{gap:8px;padding:8px;min-height:0}
+  .mtCard{font-size:16px;padding:4px 10px;min-height:48px;gap:6px;border-radius:14px}
+  .mtCard img{height:44px}
+  .mtCard.placed{font-size:14px;text-align:center}
+  .mtCard.placed img{height:46px}
+  .defs{grid-template-columns:1fr}
+  .def b{font-size:19px}
+  .def span{font-size:16px}
+  .ask .ans{font-size:19px}
+
+  /* 3. two jars: the card on top, the two jars side by side under it */
+  .jrBody{overflow:auto;gap:8px;padding:10px 12px 18px}
+  .jrStage{flex:none;grid-template-columns:1fr 1fr;gap:10px 12px;align-items:start}
   .jrStage .jrMid{grid-column:1 / -1;grid-row:1}
-  .hexes{flex-wrap:wrap}
+  .jrCard{padding:14px 12px;gap:8px;border-radius:22px}
+  .jrEmo{width:64px;font-size:34px}
+  .jrText{font-size:clamp(19px,5.4vw,23px)}
+  .jrTip{font-size:14px}
+  .jar{width:100%;max-width:170px}
+  .jarLbl{font-size:22px;padding:2px 16px}
+  .jarDef{display:block;font-weight:700;font-size:13px;line-height:1.5;color:var(--ink2);text-align:center}
+  .chip{font-size:18px}
+  .jrSum{padding:14px 12px}
+  .jrSum h3{font-size:21px}
+  .jrSum .btn.big{min-height:60px}
+  .jrSum .btn.big>span{font-size:19px;padding:6px 20px}
+  .turnItem{font-size:16px}
+
+  /* 4. the charity box: the three lessons as long honey cells, one under another */
+  .bkBody{display:flex;flex-direction:column;overflow:auto;gap:10px;padding:10px 12px 18px}
+  .bkMain{flex:none;min-height:auto;gap:8px}
+  .bkTop{gap:8px}
+  .basket{gap:8px;padding:6px 10px}
+  .word{font-size:20px;min-height:48px;padding:3px 16px}
+  .hexes{flex:none;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:8px}
+  .bkHex{--w:300px;width:100%;aspect-ratio:auto;min-height:84px;padding:5px;clip-path:polygon(28px 0,calc(100% - 28px) 0,100% 50%,calc(100% - 28px) 100%,28px 100%,0 50%)}
+  .bkHex>span{flex-direction:row;gap:10px;padding:8px 34px;clip-path:polygon(26px 0,calc(100% - 26px) 0,100% 50%,calc(100% - 26px) 100%,26px 100%,0 50%)}
   .bkHex:nth-child(2){margin-top:0}
+  .bkHex .e{font-size:30px}
+  .bkHex .s{font-size:18px;line-height:1.9}
+  .bkStepB{flex:none;overflow:visible;justify-content:flex-start;gap:10px}
+  .bkProof{padding:10px 12px}
+  .bkProof p{font-size:17px}
+  .pledge h3{font-size:18px}
+  .pOpts{gap:8px}
+  .pOpt{font-size:16px;padding:6px 10px;min-height:52px;gap:6px}
+  .bkSide{flex:none;flex-direction:row;flex-wrap:wrap;gap:6px 14px;padding:10px}
+  .bkSide h3{flex:1 1 100%;font-size:22px}
+  .bkSide p{flex:1 1 100%}
+  #bkBox{width:130px}
 }
 </style>
 </head>

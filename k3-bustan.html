@@ -332,6 +332,91 @@ body.picking .col{animation:breathe 1.3s ease-in-out infinite}
   .colHead h3{font-size:17pt}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+/* ---------- phone held upright (for the QR copies): one column, the page scrolls; the board layout and print are untouched ---------- */
+@media screen and (orientation:portrait),screen and (max-width:900px){
+  .bar{gap:6px 8px;padding:6px 10px}
+  .bar .btn{min-height:44px}
+  .bar .btn>span{font-size:16px;padding:2px 16px}
+  .bar .btn.icon>span{font-size:19px;padding:2px 14px}
+  .bar h2{font-size:clamp(20px,6.4vw,28px);gap:8px}
+  .bar .acts{flex:1 1 100%;margin:0;justify-content:center;gap:8px}
+  .task{font-size:clamp(16px,4.6vw,20px)}
+  .steps{flex-wrap:wrap;gap:6px 8px;font-size:16px}
+  .pip{width:30px;height:35px}
+  .pip i{font-size:15px}
+
+  /* home: the two bees inside the comb */
+  #home{gap:1.6vh;padding:2vh 4vw}
+  .homeHead h1{font-size:clamp(32px,10vw,52px)}
+  .homeHead p{font-size:clamp(16px,4.6vw,20px)}
+  .comb{--H:min(30vh,calc((88vw - 16px) / 1.732))}
+  .hexName{font-size:calc(var(--H) * .095)}
+  .hexTag{font-size:calc(var(--H) * .066)}
+  .homeNima.a{width:calc(var(--W) * .44);right:0;bottom:0}
+  .homeNima.b{width:calc(var(--W) * .4);left:0;top:auto;bottom:calc(var(--H) * .12)}
+
+  /* celebration and feedback */
+  .banner{width:min(94vw,820px);padding:84px 16px 18px}
+  .banner h2{font-size:clamp(34px,10.5vw,50px)}
+  .banner p{font-size:clamp(17px,4.8vw,21px)}
+  .banner .ayah{margin:1vh auto}
+  .flyNima{top:12px;right:14px;width:64px}
+  .fbTop{font-size:clamp(24px,7vw,30px)}
+  .fbPic{width:min(80%,420px)}
+  .fbCard p{margin:.8vh 14px;font-size:clamp(17px,4.8vw,21px)}
+  .fbCard p.nudge{font-size:clamp(16px,4.5vw,20px)}
+  .proof{margin:1vh 12px;padding:8px 10px}
+  .askCard,.teachCard{padding:16px 14px}
+
+  /* 1. walk: the scene, then the jar and the eight names; the page scrolls instead of the scene sliding under the bar */
+  .walkBody{overflow-y:auto;justify-content:flex-start;gap:10px;padding:10px 12px 18px}
+  .sceneBox{flex:none}
+  .jarPanel{flex:none;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"t t" "j c" "n c";align-items:center;gap:6px 12px}
+  .jarPanel .task{grid-area:t;font-size:17px}
+  .jarPanel .jar{grid-area:j;width:96px;justify-self:center}
+  .jarPanel .count{grid-area:n;font-size:17px}
+  .jarPanel .chips{grid-area:c;width:auto;max-width:none;gap:6px}
+  .chip span{font-size:15px;padding:3px 8px}
+  .hexCard{--w:min(94vw,600px);height:auto;min-height:calc(var(--w) * .92)}
+  .hexCardIn{padding:30px 9%;gap:8px}
+  .ayah{padding:6px 8px}
+  .ayah small{font-size:13px}
+  .hexCard .btn>span{font-size:16px}
+
+  /* 2. table: the situation on top, the three paths under it (no centring, so nothing is cut at the top) */
+  .tblBody{gap:10px;padding:10px 12px 18px}
+  .stage{flex:none;align-content:start;gap:14px}
+  .sit{padding:10px}
+  .sit h3{font-size:22px}
+  .sit p{font-size:18px}
+  .choose{gap:10px}
+  .choose .q{font-size:22px}
+  .path>span{min-height:70px;gap:10px;padding:6px 10px 6px 40px}
+  .path .thumb{width:84px}
+  .path .emo{width:50px;height:58px;font-size:28px}
+  .path .pt{font-size:17px}
+  .sumCard{width:100%;padding:14px 12px;gap:12px}
+  .sumCard h3{font-size:24px}
+  .sumItem{font-size:16px;gap:10px;padding:8px 10px}
+
+  /* 3. wall: the three columns one under another, every card in full; no box scrolls inside the page */
+  .wallBody{gap:10px;padding:10px 10px 18px}
+  .board{flex:none;display:flex;flex-direction:column;min-height:0;gap:10px;padding:8px}
+  .col{flex:none}
+  .colHead{flex-wrap:nowrap;padding:6px 10px}
+  .colHead .ico{width:40px;height:46px;font-size:22px}
+  .colHead h3{font-size:20px}
+  .colHead small{font-size:14px}
+  .drop{overflow:visible;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:16px 8px;padding:14px 8px 10px}
+  .drop:empty::before{padding:12px 8px;font-size:16px}
+  .card .ct{font-size:16px}
+  .dock{grid-template-columns:1fr;max-height:none}
+  .bankWrap{max-height:none}
+  .bank{flex:none;overflow:visible;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 8px;align-items:start}
+  .bank .card{padding:10px 8px 8px;gap:6px}
+  .bank .card .ct{font-size:15px}
+  .newCard{overflow:visible}
+}
 </style>
 </head>
 <body>

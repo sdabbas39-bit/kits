@@ -151,6 +151,34 @@ img{-webkit-user-drag:none;user-select:none}
 #selftest{position:fixed;inset:auto 0 0 0;z-index:99;max-height:45vh;overflow:auto;margin:0;padding:10px 14px;background:#102015;color:#C9F2C0;font:13px/1.5 Consolas,monospace;direction:ltr;text-align:left;white-space:pre-wrap;-webkit-user-select:text;user-select:text}
 
 @media (max-height:620px){ .bar{padding:6px 12px} .btn{min-height:46px} }
+
+/* ---------- phone held upright (the classroom-board layout above is untouched) ---------- */
+@media (orientation:portrait),(max-width:900px){
+  .bar{gap:6px 8px;padding:6px 10px}
+  .bar .btn{min-height:44px}
+  .bar .btn>span{font-size:16px;padding:2px 16px}
+  .bar .btn.icon>span{font-size:19px;padding:2px 14px}
+  .bar h2{font-size:clamp(20px,6.4vw,28px);gap:8px}
+  .bar .acts{flex:1 1 100%;margin:0;justify-content:center;gap:8px}
+  .task{font-size:clamp(16px,4.6vw,20px)}
+  .steps{flex-wrap:wrap;gap:6px 8px;font-size:16px}
+  .pip{width:30px;height:35px}
+  .pip i{font-size:15px}
+  #home{gap:1.6vh;padding:2vh 4vw}
+  .homeHead h1{font-size:clamp(32px,10.5vw,56px)}
+  .homeHead p{font-size:clamp(16px,4.6vw,20px)}
+  .hexName{font-size:calc(var(--H) * .095)}
+  .hexTag{font-size:calc(var(--H) * .066)}
+  .banner{width:min(94vw,820px);padding:84px 16px 18px}
+  .banner h2{font-size:clamp(34px,10.5vw,50px)}
+  .banner p{font-size:clamp(17px,4.8vw,21px)}
+  .flyNima{top:12px;right:14px;width:64px}
+  .proof{padding:8px 10px}
+  .fbTop{font-size:clamp(24px,7vw,30px)}
+  .fbCard p{margin:.8vh 14px;font-size:clamp(17px,4.8vw,21px)}
+  .fbCard p.nudge{font-size:clamp(16px,4.5vw,20px)}
+  .teachCard{padding:16px 14px}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
@@ -303,9 +331,83 @@ svg .emo{font-family:var(--E);font-weight:400}
 .orDone{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
 
 @media (orientation:portrait),(max-width:900px){
-  .lsBody,.scBody{grid-template-columns:1fr;overflow:auto}
-  .orGrid{grid-template-columns:1fr}
-  .stage{min-height:52vh}
+  /* phone held upright: one column, the page scrolls, nothing scrolls inside a squeezed box */
+  #home .comb{--cols:2!important;--rows:3!important;--H:min(24vh,calc((88vw - 14px) / 1.732))!important}
+  #home .hexBtn:nth-of-type(1){--x:0!important;--y:0!important}
+  #home .hexBtn:nth-of-type(2){--x:1!important;--y:0!important}
+  #home .hexBtn:nth-of-type(3){--x:.5!important;--y:1!important}
+  #home .hexBtn:nth-of-type(4){--x:0!important;--y:2!important}
+  #home .hexBtn:nth-of-type(5){--x:1!important;--y:2!important}
+  #home .homeNima{left:0;top:calc(var(--H) * .92);width:calc(var(--W) * .5)}
+
+  /* 1. listen: the controls, then the surah under them */
+  .lsBody{display:flex;flex-direction:column;overflow:auto;gap:12px;padding:10px 12px 18px}
+  .lsSide{flex:none;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px 12px;min-height:auto}
+  .lsSide>*{grid-column:1 / -1}
+  .lsSide .playBtn{grid-column:1;width:104px}
+  .lsSide .modes{grid-column:2}
+  .lsSide .task{font-size:17px;padding:6px 12px}
+  .pIco{font-size:34px}
+  .pTxt{font-size:18px}
+  .mode{min-height:46px;font-size:16px;padding:4px 10px}
+  .echo{font-size:17px}
+  .tip{font-size:15px}
+  .count{font-size:17px}
+  .mushaf{flex:none;min-height:auto;overflow:visible;margin:9px 9px 4px;padding:10px 8px;gap:8px}
+  .shName{font-size:26px}
+  .shTag{font-size:15px}
+  .vrows{flex:none;gap:6px;--vh:clamp(26px,calc((100vw - 64px) / 8.6),40px)}
+  .vrow{flex-wrap:wrap;gap:4px}
+
+  /* 2. secret word */
+  .wBody{overflow:auto;gap:10px;padding:10px 10px 18px}
+  .secret{gap:8px}
+  .sLbl{font-size:20px}
+  .sCell{width:min(48px,12vw);font-size:24px}
+  .sMsg{min-width:0;font-size:17px}
+  .sMsg.join{font-size:28px}
+  .match{flex:none;grid-template-columns:minmax(0,1fr) 20px minmax(0,1.3fr);grid-template-rows:none;grid-auto-rows:auto;gap:8px 4px}
+  .wTile{min-height:52px}
+  .wTile>span{padding:4px 14px}
+  .wTile img{height:40px}
+  .arr{font-size:20px}
+  .mCard{font-size:17px;padding:6px 12px;min-height:52px;border-radius:16px}
+  .naimCard img{height:64px}
+  .naimCard b{font-size:20px}
+
+  /* 3. the scale: the scale on top, the step card and the tray under it */
+  .scBody{display:flex;flex-direction:column;overflow:auto;gap:10px;padding:10px 12px 18px}
+  .scSide{flex:none;overflow:visible;min-height:auto;gap:10px}
+  .stage{order:-1;flex:none;min-height:0;aspect-ratio:4 / 3}
+  .scCard{padding:12px 14px;gap:10px}
+  .scCard h3{font-size:21px}
+  .scCard p{font-size:17px}
+  .scCard p.small{font-size:15px}
+  .scCard p.big{font-size:22px}
+  .trayItem{width:84px;font-size:44px}
+  .trayItem.heart{width:120px}
+  .panLabel{font-size:17px;min-height:48px;padding:6px 14px}
+
+  /* 4. right or wrong */
+  .siBody{gap:10px;padding:10px 12px 18px}
+  .siCard{padding:16px 14px;gap:12px;border-radius:24px}
+  .siEmo{width:84px;font-size:44px}
+  .siText{font-size:clamp(20px,5.8vw,26px)}
+  .siQ{font-size:20px}
+  .tf{gap:10px;flex-wrap:nowrap;width:100%}
+  .tfBtn{flex:1 1 0;min-width:0;min-height:72px;font-size:clamp(24px,7vw,30px)}
+  .siSum{padding:14px 12px}
+  .siSum h3{font-size:22px}
+  .sumItem{font-size:16px;gap:10px;padding:8px 10px}
+
+  /* 5. order the verses: smaller verse strips that fit the width; the bank under the ladder */
+  .orBody{overflow:auto;gap:10px;padding:10px 12px 18px;--oh:min(34px,calc((100vw - 110px) / 6.05))}
+  .orGrid{flex:none;grid-template-columns:1fr;gap:12px}
+  .ladder{justify-content:flex-start;align-items:center;gap:6px}
+  .slot{gap:8px}
+  .vbank{min-height:0;overflow:visible;align-content:flex-start;gap:10px 8px;padding:12px 8px}
+  .vbank:empty{display:none}
+  .orMsg{font-size:16px}
 }
 </style>
 </head>
